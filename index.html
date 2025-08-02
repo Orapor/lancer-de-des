@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Lancer de Dés</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    .dice-container {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      perspective: 1000px;
+    }
+    .die {
+      font-size: 60px;
+      transform: scale(0.2) translateZ(-500px);
+      opacity: 0;
+      animation: rollIn 2s ease-out forwards;
+    }
+    .die:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .die:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes rollIn {
+      0% {
+        transform: scale(0.2) translateZ(-800px) rotate(0deg);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2) translateZ(100px) rotate(720deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translateZ(0) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .result {
+      position: absolute;
+      bottom: 50px;
+      width: 100%;
+      text-align: center;
+      font-size: 48px;
+      color: white;
+      font-weight: bold;
+      text-shadow: 2px 2px 10px black;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+  </style>
+</head>
+<body>
+  <div class="dice-container">
+    <div class="die" id="die1">🎲</div>
+    <div class="die" id="die2">🎲</div>
+    <div class="die" id="die3">🎲</div>
+  </div>
+  <div class="result" id="result-text"></div>
+
+  <script>
+    function getRandomFace() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function showResults() {
+      const d1 = getRandomFace();
+      const d2 = getRandomFace();
+      const d3 = getRandomFace();
+      document.getElementById('die1').textContent = `🎲 ${d1}`;
+      document.getElementById('die2').textContent = `🎲 ${d2}`;
+      document.getElementById('die3').textContent = `🎲 ${d3}`;
+      document.getElementById('result-text').textContent = `Résultat : ${d1} + ${d2} + ${d3} = ${d1 + d2 + d3}`;
+      document.getElementById('result-text').style.opacity = 1;
+
+      // Masquer le tout après 5 secondes
+      setTimeout(() => {
+        document.querySelector('.dice-container').style.opacity = 0;
+        document.getElementById('result-text').style.opacity = 0;
+      }, 5000);
+    }
+
+    window.onload = () => {
+      setTimeout(showResults, 2000);
+    };
+  </script>
+</body>
+</html>
